@@ -1,0 +1,23 @@
+{
+  "name": "@keplerstudio/mockup-editor-panel",
+  "version": "0.1.2",
+  "description": "Reusable floating visual editor panel for mockups and design previews.",
+  "license": "MIT",
+  "private": false,
+  "main": "dist/editor-panel.js",
+  "style": "dist/editor-panel.css",
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE",
+    "example/standalone.html"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

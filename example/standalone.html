@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mockup Editor Panel</title>
+    <link rel="stylesheet" href="../dist/editor-panel.css" />
+    <style>
+      :root {
+        --color-primary: #0f172a;
+        --color-accent: #ef4444;
+        --color-bg: #f4f7fb;
+        --color-surface: #ffffff;
+        --color-text: #0f172a;
+        --color-muted: #64748b;
+        --font-sans: 'Inter', system-ui, sans-serif;
+        --radius: 20px;
+        --space: 16px;
+        --shadow-blur: 18;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: var(--font-sans);
+        background: var(--color-bg);
+        color: var(--color-text);
+      }
+
+      main {
+        width: min(920px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 80px;
+      }
+
+      .card {
+        padding: 24px;
+        border-radius: 24px;
+        background: var(--color-surface);
+        border: 1px solid rgba(15, 23, 42, 0.12);
+        box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Standalone Demo</h1>
+        <p>Open the panel and tweak the theme.</p>
+      </section>
+    </main>
+
+    <script src="../dist/editor-panel.js"></script>
+    <script>
+      const theme = {
+        mode: 'light',
+        '--color-primary': '#0f172a',
+        '--color-accent': '#ef4444',
+        '--color-bg': '#f4f7fb',
+        '--color-surface': '#ffffff',
+        '--color-text': '#0f172a',
+        '--color-muted': '#64748b',
+        '--font-sans': "'Inter', system-ui, sans-serif",
+        '--radius': '20px',
+        '--space': '16px',
+        '--shadow-blur': '18',
+      };
+
+      MockupEditorPanel.mount({
+        storageKey: 'standalone-editor-panel-position',
+        theme,
+        defaultTheme: theme,
+        onThemeChange(nextTheme) {
+          Object.entries(nextTheme).forEach(([key, value]) => {
+            if (key === 'mode') {
+              document.body.dataset.theme = value;
+              return;
+            }
+            document.documentElement.style.setProperty(key, value);
+          });
+        },
+      });
+    </script>
+  </body>
+</html>
